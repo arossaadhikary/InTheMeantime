@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { styles, reducedMotion } from './styles'
+import { reducedMotion } from './motion'
 
 function Setup({ onFinish }: { onFinish: () => void }) {
   const [status, setStatus] = useState('')
@@ -19,16 +19,16 @@ function Setup({ onFinish }: { onFinish: () => void }) {
   }
 
   return <>
-    <h2 style={styles.headingText}>Keep me close</h2>
-    {installed ? <p style={styles.paragraph}>You’re on the Home Screen ♡</p> : <p style={styles.paragraph}>{ios
+    <h2>Keep me close</h2>
+    {installed ? <p>You’re on the Home Screen ♡</p> : <p>{ios
       ? 'In Safari, tap Share → Add to Home Screen → Add. Open the new icon to allow notifications.'
       : 'Open your browser menu and choose Install or Add to Home Screen if available.'}</p>}
     {ios && !installed ? null : supported ? <>
-      <button style={styles.primary} onClick={ask}>Allow notifications</button>
-      <p style={styles.paragraph} role="status">{status || (Notification.permission === 'granted' && 'Permission granted.')}</p>
+      <button onClick={ask}>Allow notifications</button>
+      <p role="status">{status || (Notification.permission === 'granted' && 'Permission granted.')}</p>
       <small>Optional. Scheduled reminders aren’t connected yet.</small>
-    </> : <p style={styles.paragraph}>Notifications need a supported browser and a secure connection.</p>}
-    <button style={{ ...styles.primary, marginTop: '4cqw' }} onClick={onFinish}>Open my scrapbook →</button>
+    </> : <p>Notifications need a supported browser and a secure connection.</p>}
+    <button className="mt-[4cqw]" onClick={onFinish}>Open my scrapbook →</button>
   </>
 }
 
@@ -43,7 +43,7 @@ export default function Welcome({ onClose, onFinish }: { onClose: () => void; on
       { transform: 'none' },
     ], { duration: 950, easing: 'cubic-bezier(.22,.75,.24,1)' })
     const dim = backdrop.current?.animate([
-      { background: 'transparent' }, { background: styles.welcome.background },
+      { background: 'transparent' }, {},
     ], 850)
     return () => {
       rise?.cancel()
@@ -62,30 +62,31 @@ export default function Welcome({ onClose, onFinish }: { onClose: () => void; on
     return () => turn?.cancel()
   }, [page])
 
-  return <section ref={backdrop} style={styles.welcome} aria-label="A letter for Luci">
-    <div ref={envelope} style={styles.envelope}>
-      <div style={styles.letter} key={page} ref={paper} tabIndex={-1}>
+  return <section ref={backdrop} className="absolute inset-0 grid place-items-center bg-[#38112138] [perspective:240cqw]" aria-label="A letter for Luci">
+    <div ref={envelope} className="relative w-[90%] rounded-[2cqw] p-[3cqw] pb-[17cqw] [background:linear-gradient(140deg,#650d23,#b33950)] shadow-[0_4cqw_9cqw_#32031255]">
+      <div className="letter" key={page} ref={paper} tabIndex={-1}>
         {page === 0 ? <>
-          <h2 style={styles.headingText}>Dear Luci,</h2>
-          <p style={styles.paragraph}>I wish I could be there for every little thing this year. So I made you a place to keep the moments you’d tell me about on the way home.</p>
-          <p style={styles.paragraph}>Save the big days, the blurry pictures, and the random Tuesdays that made you laugh. I want you to remember how much life happened in the meantime.</p>
-          <p style={styles.paragraph}>Love,<br />Arossa ♡</p>
-          <button style={styles.primary} onClick={() => setPage(1)}>Turn the page ↷</button>
+          <h2>Dear Luci,</h2>
+          <p>I wish I could be there for every little thing this year. So I made you a place to keep the moments you’d tell me about on the way home.</p>
+          <p>Save the big days, the blurry pictures, and the random Tuesdays that made you laugh. I want you to remember how much life happened in the meantime.</p>
+          <p>Love,<br />Arossa ♡</p>
+          <button onClick={() => setPage(1)}>Turn the page ↷</button>
         </> : page === 1 ? <>
-          <h2 style={styles.headingText}>What’s inside?</h2>
-          <h3 style={styles.subheading}>Five photos a month</h3>
-          <p style={styles.paragraph}>Tap Record and pick up to five favorites. Add a little caption if you want. You’ll have 20 months to look back on.</p>
-          <h3 style={styles.subheading}>Little reminders</h3>
-          <p style={styles.paragraph}>Tap a heart in Reminders when you need a pick-me-up. You can always reread it.</p>
-          <button style={styles.primary} onClick={() => setPage(2)}>Set up my scrapbook →</button>
+          <h2>What’s inside?</h2>
+          <h3>Five photos a month</h3>
+          <p>Tap Record and pick up to five favorites. Add a little caption if you want. You’ll have 20 months to look back on.</p>
+          <h3>Little reminders</h3>
+          <p>Tap a heart in Reminders when you need a pick-me-up. You can always reread it.</p>
+          <button onClick={() => setPage(2)}>Set up my scrapbook →</button>
         </> : <Setup onFinish={onFinish} />}
-        <button style={styles.back} onClick={() => page ? setPage(page - 1) : onClose()}>
+        <button className="bg-transparent text-wine" onClick={() => page ? setPage(page - 1) : onClose()}>
           {['Close letter', '← Read again', '← What’s inside?'][page]}
         </button>
       </div>
-      <span style={styles.flap} />
-      <span style={styles.seal} aria-hidden="true">♡</span>
+      <span className="absolute inset-x-0 bottom-0 h-[24cqw] [background:linear-gradient(155deg,#b93957,#66061e_50%,#93243f_51%,#57091d)] [clip-path:polygon(0_0,50%_55%,100%_0,100%_100%,0_100%)]" />
+      <span className="absolute bottom-[5cqw] left-1/2 z-1 w-[13cqw] -translate-x-1/2 -rotate-12 rounded-full border-[1cqw] border-double border-[#8a562a] bg-radial from-[#fce3aa] to-[#c98b46] text-center font-letter text-[9cqw] leading-[13cqw] font-bold text-[#722033]" aria-hidden="true">♡</span>
     </div>
   </section>
 }
+
 

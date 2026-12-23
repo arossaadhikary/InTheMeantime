@@ -2,8 +2,7 @@ import RecordScreen from './RecordScreen'
 import { feature, readAlbums } from './memories'
 import { Photo } from './PhotoDeck'
 import Reminders from './Reminders'
-import { useEffect, useState, type CSSProperties } from 'react'
-import { styles } from './styles'
+import { useEffect, useState } from 'react'
 import stars from './assets/luci/backgrounds/bk-glitter.png'
 import logo from './assets/luci/lettering/l-logo-full.png'
 import camera from './assets/shared/camera.png'
@@ -11,15 +10,6 @@ import envelope from './assets/shared/envelope.png'
 import { countdown } from './countdown'
 import name from './assets/luci/lettering/l-name.png'
 import bee from './assets/luci/stickers/sticker-bee.png'
-
-const absolute = { position: 'absolute' } as const
-const clear: CSSProperties = {
-  ...absolute, padding: 0, border: 0, background: 'transparent', color: '#160d15', cursor: 'pointer',
-}
-const row: CSSProperties = {
-  ...clear, display: 'flex', alignItems: 'center', left: '9%', width: '82%',
-  height: '21%', paddingLeft: '5%', gap: '2%', font: '9.5cqw "Courier New", monospace',
-}
 
 function Countdown() {
   const [{ finished, values, units }, setTime] = useState(() => countdown(new Date()))
@@ -34,15 +24,15 @@ function Countdown() {
     }
   }, [finished])
 
-  return <div style={{ ...absolute, top: '65%', width: '100%', textAlign: 'center' }}>
-    <div role="timer" style={{ display: 'flex', justifyContent: 'center', gap: '2.5cqw' }}>
+  return <div className="absolute top-[65%] w-full text-center">
+    <div role="timer" className="flex justify-center gap-[2.5cqw]">
       {values.map((n, i) =>
-        <div key={i} style={{ background: '#fff', borderRadius: '2cqw', width: '22cqw', padding: '1cqw 0' }}>
-          <strong style={{ display: 'block', font: 'normal 10cqw/1 monospace' }}>{n}</strong>
+        <div key={i} className="w-[22cqw] rounded-[2cqw] bg-white py-[1cqw]">
+          <strong className="block text-[10cqw] font-normal leading-none">{n}</strong>
           {units[i]}{n === 1 ? '' : 's'}
         </div>)}
     </div>
-    <div style={{ marginTop: '1cqw' }}>{finished ? 'August 1st, 2028' : 'until August 1st, 2028'}</div>
+    <div className="mt-[1cqw]">{finished ? 'August 1st, 2028' : 'until August 1st, 2028'}</div>
   </div>
 }
 
@@ -67,37 +57,32 @@ export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
   if (panel === 'Reminders') return <Reminders onHome={home} />
   if (panel) return <RecordScreen albums={albums} initialView={panel === 'Collections' ? 'collection' : 'index'} onHome={home}
     onSave={(month, photos) => setAlbums(old => ({ ...old, [month]: photos }))}/>
-  return <main style={styles.main}>
-    <div style={{ ...styles.card, background: '#fff' }}>
-      <header style={{
-        ...absolute, inset: '0 0 61%', background: '#ffdef6', overflow: 'hidden',
-        boxShadow: 'inset 0 0 0 2.7cqw #a3007a', font: '3.3cqw/1.15 monospace',
-      }}>
-        <img src={stars} alt="" style={styles.stars}/>
-        <img src={logo} alt="In the Meantime" style={{ ...absolute, width: '101%', left: '-3%', top: '3%' }}/>
-        <span style={{ ...absolute, top: '55%', right: '6%', transform: 'rotate(-5deg)' }}>Jan 2027 – Aug 2028</span>
+  return <main className="stage">
+    <div className="scrapbook bg-white">
+      <header className="absolute inset-x-0 top-0 bottom-[61%] overflow-hidden bg-blush inset-ring-[2.7cqw] inset-ring-berry text-[3.3cqw] leading-[1.15] [font-family:monospace]">
+        <img src={stars} alt="" className="stars"/>
+        <img src={logo} alt="In the Meantime" className="absolute -left-[3%] top-[3%] w-[101%]"/>
+        <span className="absolute top-[55%] right-[6%] -rotate-5">Jan 2027 – Aug 2028</span>
         <Countdown />
       </header>
-      <section aria-label="Luci’s scrapbook" style={{ ...absolute, inset: '38.5% 0 0' }}>
+      <section aria-label="Luci’s scrapbook" className="absolute inset-x-0 bottom-0 top-[38.5%]">
         <Filmstrip />
-        <div style={{ ...absolute, inset: '51.4% 8.45% 2.6%', overflow: 'hidden' }}>
+        <div className="absolute inset-x-[8.45%] top-[51.4%] bottom-[2.6%] overflow-hidden">
           <Photo photo={featured}/>
         </div>
-        <button style={{ ...row, top: '3%' }} onClick={() => setPanel('Reminders')}>
-          <img src={bee} alt="" style={{ width: '18%', transform: 'rotate(-35deg)' }}/>Reminders
+        <button className="film-button top-[3%]" onClick={() => setPanel('Reminders')}>
+          <img src={bee} alt="" className="w-[18%] -rotate-35"/>Reminders
         </button>
-        <button style={{ ...row, top: '27.5%' }} onClick={() => setPanel('Record')}>
-          <img src={camera} alt="" style={{ width: '21%', marginLeft: '-1%' }}/> Record
+        <button className="film-button top-[27.5%]" onClick={() => setPanel('Record')}>
+          <img src={camera} alt="" className="w-[21%] -ml-[1%]"/> Record
         </button>
-        <button aria-label="Read my letter" onClick={onLetter} style={{
-          ...clear, width: '21%', height: '11%', left: '2%', top: '49%', transform: 'rotate(-11deg)',
-        }}>
-          <img src={envelope} alt="" style={{ ...absolute, width: '120%', left: '-10%', top: '-28%' }}/>
+        <button aria-label="Read my letter" onClick={onLetter} className="absolute left-[2%] top-[49%] h-[11%] w-[21%] -rotate-11">
+          <img src={envelope} alt="" className="absolute -left-[10%] -top-[28%] w-[120%]"/>
         </button>
-        <img src={name} alt="Luci" style={{ ...absolute, width: '68%', top: '80%', left: '0' }}/>
+        <img src={name} alt="Luci" className="absolute left-0 top-[80%] w-[68%]"/>
         <button aria-label="Open collections" onClick={() => setPanel('Collections')}
-          style={{ ...clear, width: '44%', right: '-4%', top: '80%', transform: 'rotate(-12deg)' }}>
-          <img src={camera} alt="" style={{ width: '100%', display: 'block' }}/>
+          className="absolute -right-[4%] top-[80%] w-[44%] -rotate-12">
+          <img src={camera} alt="" className="w-full"/>
         </button>
       </section>
     </div>

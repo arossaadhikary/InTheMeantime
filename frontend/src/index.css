@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-berry: #a3007a;
+  --color-blush: #ffdef6;
+  --color-ink: #21101c;
+  --color-rule: #957887;
+  --color-wine: #851738;
+  --color-shell: #fff8fc;
+  --font-typewriter: "Courier New", monospace;
+  --font-letter: Georgia, serif;
+}
+
+@layer base {
+  button:enabled, select:enabled { @apply cursor-pointer; }
+  img { @apply max-w-none; }
+  p { @apply my-[1em]; }
+}
+
+@layer components {
+  .stage { @apply fixed inset-0 grid min-h-svh place-items-center overflow-hidden bg-shell; }
+  .scrapbook { @apply relative w-[min(100vw,46.207svh)] aspect-[268/580] overflow-hidden [container-type:inline-size]; }
+  .page { @apply absolute inset-[3cqw] flex flex-col bg-blush px-[6cqw] font-typewriter leading-[1.2] text-ink; }
+  .stars { @apply absolute inset-[2.8cqw] size-[calc(100%-5.6cqw)] object-cover; }
+  .cover-paper {
+    @apply absolute inset-0 bg-blush inset-ring-[2.8cqw] inset-ring-berry;
+    clip-path: polygon(evenodd, 0 0,100% 0,100% 100%,0 100%,0 0,
+      50% 17%,65% 38.7%,117% 38.7%,75.5% 52.5%,91% 75%,
+      50% 61%,9% 75%,24.5% 52.5%,-17% 38.7%,35% 38.7%,50% 17%);
+  }
+  .door {
+    @apply absolute inset-y-0 w-1/2 overflow-hidden backface-hidden transition-transform duration-950 ease-[cubic-bezier(.65,0,.25,1)] motion-reduce:transition-none;
+  }
+  .letter {
+    @apply box-border h-[137cqw] origin-left overflow-auto bg-[#fff6e6] px-[7cqw] pt-[6cqw] pb-[10cqw] font-letter text-[4.25cqw] leading-[1.38] text-[#512536] outline-dashed outline-1 outline-[#bb8864] -outline-offset-[2cqw];
+    h2 { @apply mt-[2cqw] mb-[5cqw] text-[7.7cqw] [line-height:normal] italic; }
+    h3 { @apply mt-[1em] text-[1.17em] font-bold; }
+    p { @apply mt-[2cqw] mb-[4cqw]; }
+    button { @apply block min-h-[12cqw] w-full rounded-[1.5cqw] bg-wine text-white; }
+  }
+  .film-button { @apply absolute left-[9%] flex h-[21%] w-[82%] items-center gap-[2%] pl-[5%] font-typewriter text-[9.5cqw] [line-height:normal] text-[#160d15]; }
+  .record-action { @apply mt-[4cqw] w-full rounded-[5cqw] border border-[#420135] bg-berry py-[4cqw] text-white; }
+  .month-select { @apply rounded-[3cqw] bg-white/50 px-[1cqw] text-[7cqw]; }
+  .deck-arrow { @apply h-[12cqw] w-[14cqw] font-letter text-[9cqw] leading-none text-[#830652]; }
+}
