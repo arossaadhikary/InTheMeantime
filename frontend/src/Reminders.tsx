@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { styles, reducedMotion } from './styles'
 import { deflate, releaseAir } from './foil'
-import logo from './assets/luci/lettering/l-logo-full.png'
+import HomeLogo from './HomeLogo'
 import name from './assets/luci/lettering/l-name.png'
 import home from './assets/shared/home.png'
 
@@ -117,7 +117,7 @@ export default function Reminders({ onHome }: { onHome: () => void }) {
     <div style={{ ...styles.card, background: '#a3007a' }}>
       <div style={{ position: 'absolute', inset: '3cqw', background: '#ffdef6', padding: '0 6cqw',
         display: 'flex', flexDirection: 'column', color: '#21101c', font: '5.7cqw/1.2 "Courier New", monospace' }}>
-        <img alt="In the Meantime" src={logo} style={{ width: '44cqw', margin: '3cqw auto 2cqw' }}/>
+        <HomeLogo onHome={onHome}/>
         <h1 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2cqw',
           font: 'normal 10cqw/1.1 "Courier New", monospace', margin: 0, paddingBottom: '3cqw', borderBottom: line }}>
           <span aria-hidden="true" style={{ fontSize: '8cqw' }}>🧸</span>Reminders

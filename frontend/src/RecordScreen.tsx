@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { styles } from './styles'
 import { activeMonth, samples, type Albums, type Memory } from './memories'
 import PhotoDeck, { Photo } from './PhotoDeck'
-import logo from './assets/luci/lettering/l-logo-full.png'
+import HomeLogo from './HomeLogo'
 import stars from './assets/luci/backgrounds/bk-glitter.png'
 import name from './assets/luci/lettering/l-name.png'
 import camera from './assets/luci/backgrounds/l-camera.png'
@@ -15,10 +15,10 @@ const action: CSSProperties = { ...plain, width: '100%', background: '#a3007a', 
   border: '1px solid #420135', padding: '4cqw 0', marginTop: '4cqw' }
 const border = '1px solid #957887'
 type View = 'index' | 'collection' | 'add' | 'saved' | 'summary'
-type Props = { albums: Albums; onSave: (month: number, photos: Memory[]) => void; onHome: () => void }
+type Props = { initialView: 'index' | 'collection'; albums: Albums; onSave: (month: number, photos: Memory[]) => void; onHome: () => void }
 
-export default function RecordScreen({ albums, onSave, onHome }: Props) {
-  const [view, setView] = useState<View>('index')
+export default function RecordScreen({ initialView, albums, onSave, onHome }: Props) {
+  const [view, setView] = useState<View>(initialView)
   const [current, setCurrent] = useState(activeMonth)
   const [month, setMonth] = useState(current)
   const [draft, setDraft] = useState<Memory[]>([])
@@ -63,7 +63,7 @@ export default function RecordScreen({ albums, onSave, onHome }: Props) {
         display: 'flex', flexDirection: 'column', color: '#21101c', font: '5.5cqw/1.2 "Courier New", monospace' }}>
         <img src={stars} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%',
           objectFit: 'cover', opacity: .37, pointerEvents: 'none' }}/>
-        <img src={logo} alt="In the Meantime" style={{ width: '44cqw', margin: '3cqw auto 2cqw' }}/>
+        <HomeLogo onHome={onHome}/>
         {title && <button style={{ ...plain, position: 'relative', fontSize: '10cqw', borderBottom: border, paddingBottom: '3cqw' }}
           onClick={() => setView('index')} aria-label="Record overview">
           {!index && <span style={{ position: 'absolute', left: 0 }}>‹</span>}📷 Record

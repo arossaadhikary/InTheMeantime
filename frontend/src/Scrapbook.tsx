@@ -57,7 +57,7 @@ function Filmstrip() {
 }
 
 export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
-  const [panel, setPanel] = useState<'Reminders' | 'Record' | null>(null)
+  const [panel, setPanel] = useState<'Reminders' | 'Record' | 'Collections' | null>(null)
   const [albums, setAlbums] = useState(readAlbums)
   const [featured, setFeatured] = useState(() => feature(albums))
   function home() {
@@ -65,7 +65,7 @@ export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
     setPanel(null)
   }
   if (panel === 'Reminders') return <Reminders onHome={home} />
-  if (panel === 'Record') return <RecordScreen albums={albums} onHome={home}
+  if (panel) return <RecordScreen albums={albums} initialView={panel === 'Collections' ? 'collection' : 'index'} onHome={home}
     onSave={(month, photos) => setAlbums(old => ({ ...old, [month]: photos }))}/>
   return <main style={styles.main}>
     <div style={{ ...styles.card, background: '#fff' }}>
@@ -95,9 +95,10 @@ export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
           <img src={envelope} alt="" style={{ ...absolute, width: '120%', left: '-10%', top: '-28%' }}/>
         </button>
         <img src={name} alt="Luci" style={{ ...absolute, width: '68%', top: '80%', left: '0' }}/>
-        <img src={camera} alt="" style={{
-          ...absolute, width: '44%', right: '-4%', top: '80%', transform: 'rotate(-12deg)',
-        }}/>
+        <button aria-label="Open collections" onClick={() => setPanel('Collections')}
+          style={{ ...clear, width: '44%', right: '-4%', top: '80%', transform: 'rotate(-12deg)' }}>
+          <img src={camera} alt="" style={{ width: '100%', display: 'block' }}/>
+        </button>
       </section>
     </div>
   </main>
