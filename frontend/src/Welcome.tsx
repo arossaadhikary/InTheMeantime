@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { styles, reducedMotion } from './styles'
 
-function Setup() {
+function Setup({ onFinish }: { onFinish: () => void }) {
   const [status, setStatus] = useState('')
   const installed = window.matchMedia('(display-mode: standalone)').matches
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
@@ -10,8 +10,8 @@ function Setup() {
   async function ask() {
     try {
       const result = await Notification.requestPermission()
-      setStatus(result === 'granted' ? 'Permission granted.' :
-        result === 'denied' ? 'Notifications are blocked. You can change this in settings.' :
+      if (result === 'granted') return onFinish()
+      setStatus(result === 'denied' ? 'Notifications are blocked. You can change this in settings.' :
         'No changes made. You can try again later.')
     } catch {
       setStatus('Couldn’t request permission. Check your browser settings.')
@@ -28,10 +28,11 @@ function Setup() {
       <p style={styles.paragraph} role="status">{status || (Notification.permission === 'granted' && 'Permission granted.')}</p>
       <small>Optional. Scheduled reminders aren’t connected yet.</small>
     </> : <p style={styles.paragraph}>Notifications need a supported browser and a secure connection.</p>}
+    <button style={{ ...styles.primary, marginTop: '4cqw' }} onClick={onFinish}>Open my scrapbook →</button>
   </>
 }
 
-export default function Welcome({ onClose }: { onClose: () => void }) {
+export default function Welcome({ onClose, onFinish }: { onClose: () => void; onFinish: () => void }) {
   const [page, setPage] = useState(0)
   const envelope = useRef<HTMLDivElement>(null)
   const backdrop = useRef<HTMLElement>(null)
@@ -77,7 +78,7 @@ export default function Welcome({ onClose }: { onClose: () => void }) {
           <h3 style={styles.subheading}>Little reminders</h3>
           <p style={styles.paragraph}>Tap a heart in Reminders when you need a pick-me-up. You can always reread it.</p>
           <button style={styles.primary} onClick={() => setPage(2)}>Set up my scrapbook →</button>
-        </> : <Setup />}
+        </> : <Setup onFinish={onFinish} />}
         <button style={styles.back} onClick={() => page ? setPage(page - 1) : onClose()}>
           {['Close letter', '← Read again', '← What’s inside?'][page]}
         </button>
@@ -87,3 +88,4 @@ export default function Welcome({ onClose }: { onClose: () => void }) {
     </div>
   </section>
 }
+

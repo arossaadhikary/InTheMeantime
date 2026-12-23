@@ -1,3 +1,4 @@
+import Scrapbook from './Scrapbook'
 import Welcome from "./Welcome"
 import { useEffect, useState } from 'react'
 import stars from './assets/luci/backgrounds/bk-glitter.png'
@@ -30,6 +31,8 @@ function CoverArt({ right = false }: { right?: boolean }) {
 }
 
 export default function App({ photoUrl }: { photoUrl?: string }) {
+  const [home, setHome] = useState(false)
+  const [revisit, setRevisit] = useState(false)
   const [open, setOpen] = useState(false)
   const [preview, setPreview] = useState('')
   const photo = photoUrl || preview
@@ -64,6 +67,8 @@ export default function App({ photoUrl }: { photoUrl?: string }) {
     setOpen(false)
   }
 
+  if (home) return <Scrapbook onLetter={() => { setRevisit(true); setHome(false) }} />
+
   return (
     <main style={styles.main}>
       <div style={styles.card}>
@@ -83,7 +88,7 @@ export default function App({ photoUrl }: { photoUrl?: string }) {
           <span style={door('left')}><CoverArt /></span>
           <span style={door('right')}><CoverArt right /></span>
         </button>
-        {reading && <Welcome onClose={close} />}
+        {reading && <Welcome onClose={revisit ? () => setHome(true) : close} onFinish={() => setHome(true)} />}
         {!open && !showIntro && !photoUrl && (
           <label style={{ ...styles.picker, ...(photo && styles.replace) }}
             onFocus={e => e.currentTarget.style.outline = '2px solid #84035e'}
@@ -102,3 +107,4 @@ export default function App({ photoUrl }: { photoUrl?: string }) {
     </main>
   )
 }
+
