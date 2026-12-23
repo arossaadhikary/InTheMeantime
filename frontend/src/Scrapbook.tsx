@@ -1,3 +1,4 @@
+import Reminders from './Reminders'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { styles } from './styles'
 import stars from './assets/luci/backgrounds/bk-glitter.png'
@@ -54,6 +55,7 @@ function Filmstrip() {
 
 export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
   const [panel, setPanel] = useState<'Reminders' | 'Record' | null>(null)
+  if (panel === 'Reminders') return <Reminders onHome={() => setPanel(null)} />
   return <main style={styles.main}>
     <div style={{ ...styles.card, background: '#fff' }}>
       <header style={{
@@ -88,9 +90,10 @@ export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
         background: '#fff8fc', color: '#711246', font: '5cqw monospace',
       }}>
         <h2>{panel}</h2>
-        <p>{panel === 'Record' ? 'Your photo album is coming soon.' : 'Your reminders are coming soon.'}</p>
+        <p>Your photo album is coming soon.</p>
         <button autoFocus style={styles.primary} onClick={() => setPanel(null)}>Back to scrapbook</button>
       </div>}
     </div>
   </main>
 }
+
