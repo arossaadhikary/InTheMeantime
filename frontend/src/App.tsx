@@ -8,22 +8,23 @@ import cat from './assets/luci/stickers/sticker-cat-glasses.png'
 import hamster from './assets/luci/stickers/sticker-hamster.png'
 import purple from './assets/luci/stickers/sticker-purple-creature.png'
 import yellow from './assets/luci/stickers/sticker-yellow-creature.png'
-import './App.css'
+import { styles, reducedMotion } from './styles'
 
-function CoverArt() {
+function CoverArt({ right = false }: { right?: boolean }) {
   return (
-    <span className="art" aria-hidden="true">
-      <span className="paper">
-        <img className="stars" src={stars} alt="" />
+    <span style={{ ...styles.art, left: right ? '-100%' : 0 }} aria-hidden="true">
+      <span style={styles.paper}>
+        <img style={styles.stars} src={stars} alt="" />
+        <span style={styles.fold} />
       </span>
-      <img className="cat" src={cat} alt="" />
-      <img className="yellow" src={yellow} alt="" />
-      <img className="purple" src={purple} alt="" />
-      <img className="heading" src={heading} alt="" />
-      <img className="title" src={title} alt="" />
-      <span className="dates">Jan 2027 – Aug 2028</span>
-      <img className="hamster" src={hamster} alt="" />
-      <img className="bee" src={bee} alt="" />
+      <img style={styles.cat} src={cat} alt="" />
+      <img style={styles.yellow} src={yellow} alt="" />
+      <img style={styles.purple} src={purple} alt="" />
+      <img style={styles.heading} src={heading} alt="" />
+      <img style={styles.title} src={title} alt="" />
+      <span style={styles.dates}>Jan 2027 – Aug 2028</span>
+      <img style={styles.hamster} src={hamster} alt="" />
+      <img style={styles.bee} src={bee} alt="" />
     </span>
   )
 }
@@ -35,10 +36,20 @@ export default function App({ photoUrl }: { photoUrl?: string }) {
   const [reading, setReading] = useState(false)
   useEffect(() => {
     if (!open) return
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1500 : 2450
+    const delay = reducedMotion() ? 1500 : 2450
     const timer = window.setTimeout(() => setReading(true), delay)
     return () => window.clearTimeout(timer)
   }, [open])
+
+  function door(side: 'left' | 'right') {
+    const angle = side === 'left' ? -100 : 100
+    return {
+      ...styles.door,
+      ...styles[side],
+      transform: open ? `rotateY(${angle}deg)` : 'none',
+      transition: reducedMotion() ? 'none' : styles.door.transition,
+    }
+  }
 
   function close() {
     setReading(false)
@@ -46,20 +57,26 @@ export default function App({ photoUrl }: { photoUrl?: string }) {
   }
 
   return (
-    <main>
-      <div className={reading ? "card reading" : "card"}>
-        <button disabled={reading} className="cover" aria-expanded={open}
+    <main style={styles.main}>
+      <div style={styles.card}>
+        <button disabled={reading} style={styles.cover} aria-expanded={open}
           aria-label={open ? 'Close scrapbook' : 'Open In the Meantime, Luci, January 2027 to August 2028'}
           onClick={() => setOpen(!open)}>
-          {photo && <img className="portrait" src={photo} alt="" />}
-          <span className="door left"><CoverArt /></span>
-          <span className="door right"><CoverArt /></span>
+          {photo && <img style={{
+            ...styles.portrait,
+            filter: reading ? 'blur(2cqw)' : 'none',
+            transition: reducedMotion() ? 'none' : styles.portrait.transition,
+          }} src={photo} alt="" />}
+          <span style={door('left')}><CoverArt /></span>
+          <span style={door('right')}><CoverArt right /></span>
         </button>
         {reading && <Welcome onClose={close} />}
         {!open && !photoUrl && (
-          <label className={photo ? "picker replace" : "picker"}>
+          <label style={{ ...styles.picker, ...(photo && styles.replace) }}
+            onFocus={e => e.currentTarget.style.outline = '2px solid #84035e'}
+            onBlur={e => e.currentTarget.style.outline = ''}>
             {photo ? "Change photo" : "Choose a photo"}
-            <input type="file" accept="image/*" onChange={event => {
+            <input style={styles.input} type="file" accept="image/*" onChange={event => {
               const file = event.target.files?.[0]
               if (!file) return
               const reader = new FileReader()
