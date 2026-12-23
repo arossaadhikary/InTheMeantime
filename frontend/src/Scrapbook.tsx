@@ -1,3 +1,6 @@
+import RecordScreen from './RecordScreen'
+import { feature, readAlbums } from './memories'
+import { Photo } from './PhotoDeck'
 import Reminders from './Reminders'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { styles } from './styles'
@@ -55,7 +58,15 @@ function Filmstrip() {
 
 export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
   const [panel, setPanel] = useState<'Reminders' | 'Record' | null>(null)
-  if (panel === 'Reminders') return <Reminders onHome={() => setPanel(null)} />
+  const [albums, setAlbums] = useState(readAlbums)
+  const [featured, setFeatured] = useState(() => feature(albums))
+  function home() {
+    setFeatured(previous => feature(albums, previous))
+    setPanel(null)
+  }
+  if (panel === 'Reminders') return <Reminders onHome={home} />
+  if (panel === 'Record') return <RecordScreen albums={albums} onHome={home}
+    onSave={(month, photos) => setAlbums(old => ({ ...old, [month]: photos }))}/>
   return <main style={styles.main}>
     <div style={{ ...styles.card, background: '#fff' }}>
       <header style={{
@@ -69,6 +80,9 @@ export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
       </header>
       <section aria-label="Luci’s scrapbook" style={{ ...absolute, inset: '38.5% 0 0' }}>
         <Filmstrip />
+        <div style={{ ...absolute, inset: '51.4% 8.45% 2.6%', overflow: 'hidden' }}>
+          <Photo photo={featured}/>
+        </div>
         <button style={{ ...row, top: '3%' }} onClick={() => setPanel('Reminders')}>
           <img src={bee} alt="" style={{ width: '18%', transform: 'rotate(-35deg)' }}/>Reminders
         </button>
@@ -85,14 +99,6 @@ export default function Scrapbook({ onLetter }: { onLetter: () => void }) {
           ...absolute, width: '44%', right: '-4%', top: '80%', transform: 'rotate(-12deg)',
         }}/>
       </section>
-      {panel && <div style={{
-        ...absolute, inset: '40% 9% 3%', display: 'grid', placeContent: 'center', textAlign: 'center',
-        background: '#fff8fc', color: '#711246', font: '5cqw monospace',
-      }}>
-        <h2>{panel}</h2>
-        <p>Your photo album is coming soon.</p>
-        <button autoFocus style={styles.primary} onClick={() => setPanel(null)}>Back to scrapbook</button>
-      </div>}
     </div>
   </main>
 }
