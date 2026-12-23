@@ -1,0 +1,8 @@
+{
+  "name": "In the Meantime",
+  "short_name": "Meantime",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#ffdef6",
+  "theme_color": "#a3007a"
+}

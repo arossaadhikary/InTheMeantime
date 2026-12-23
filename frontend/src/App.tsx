@@ -1,122 +1,110 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import Scrapbook from './Scrapbook'
+import Welcome from "./Welcome"
+import { useEffect, useState } from 'react'
+import stars from './assets/luci/backgrounds/bk-glitter.png'
+import heading from './assets/luci/lettering/l-in-the.png'
+import title from './assets/luci/lettering/l-meantime.png'
+import bee from './assets/luci/stickers/sticker-bee.png'
+import cat from './assets/luci/stickers/sticker-cat-glasses.png'
+import hamster from './assets/luci/stickers/sticker-hamster.png'
+import purple from './assets/luci/stickers/sticker-purple-creature.png'
+import yellow from './assets/luci/stickers/sticker-yellow-creature.png'
+import { styles, reducedMotion } from './styles'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function CoverArt({ right = false }: { right?: boolean }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <span style={{ ...styles.art, left: right ? '-100%' : 0 }} aria-hidden="true">
+      <span style={styles.paper}>
+        <img style={styles.stars} src={stars} alt="" />
+        <span style={styles.fold} />
+      </span>
+      <img style={styles.cat} src={cat} alt="" />
+      <img style={styles.yellow} src={yellow} alt="" />
+      <img style={styles.purple} src={purple} alt="" />
+      <img style={styles.heading} src={heading} alt="" />
+      <img style={styles.title} src={title} alt="" />
+      <span style={styles.dates}>Jan 2027 – Aug 2028</span>
+      <img style={styles.hamster} src={hamster} alt="" />
+      <img style={styles.bee} src={bee} alt="" />
+    </span>
   )
 }
 
-export default App
+export default function App({ photoUrl }: { photoUrl?: string }) {
+  const [home, setHome] = useState(false)
+  const [revisit, setRevisit] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [preview, setPreview] = useState('')
+  const photo = photoUrl || preview
+  const [reading, setReading] = useState(false)
+  const [videoFailed, setVideoFailed] = useState(false)
+  const showIntro = import.meta.env.DEV && !photo && !videoFailed
+  const mediaStyle = {
+    ...styles.portrait,
+    filter: reading ? 'blur(2cqw)' : 'none',
+    transition: reducedMotion() ? 'none' : styles.portrait.transition,
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const delay = reducedMotion() ? 1500 : 2450
+    const timer = window.setTimeout(() => setReading(true), delay)
+    return () => window.clearTimeout(timer)
+  }, [open])
+
+  function door(side: 'left' | 'right') {
+    const angle = side === 'left' ? -100 : 100
+    return {
+      ...styles.door,
+      ...styles[side],
+      transform: open ? `rotateY(${angle}deg)` : 'none',
+      transition: reducedMotion() ? 'none' : styles.door.transition,
+    }
+  }
+
+  function close() {
+    setReading(false)
+    setOpen(false)
+  }
+
+  if (home) return <Scrapbook onLetter={() => { setRevisit(true); setHome(false) }} />
+
+  return (
+    <main style={styles.main}>
+      <div style={styles.card}>
+        <button disabled={reading} style={styles.cover} aria-expanded={open}
+          aria-label={open ? 'Close scrapbook' : 'Open In the Meantime, Luci, January 2027 to August 2028'}
+          onClick={() => setOpen(!open)}>
+          {showIntro && (
+            <video
+              style={mediaStyle}
+              src="/local-luci-intro.mov"
+              autoPlay muted loop playsInline
+              aria-hidden="true"
+              onError={() => setVideoFailed(true)}
+            />
+          )}
+          {photo && <img style={mediaStyle} src={photo} alt="" />}
+          <span style={door('left')}><CoverArt /></span>
+          <span style={door('right')}><CoverArt right /></span>
+        </button>
+        {reading && <Welcome onClose={revisit ? () => setHome(true) : close} onFinish={() => setHome(true)} />}
+        {!open && !showIntro && !photoUrl && (
+          <label style={{ ...styles.picker, ...(photo && styles.replace) }}
+            onFocus={e => e.currentTarget.style.outline = '2px solid #84035e'}
+            onBlur={e => e.currentTarget.style.outline = ''}>
+            {photo ? "Change photo" : "Choose a photo"}
+            <input style={styles.input} type="file" accept="image/*" onChange={event => {
+              const file = event.target.files?.[0]
+              if (!file) return
+              const reader = new FileReader()
+              reader.onload = () => setPreview(String(reader.result))
+              reader.readAsDataURL(file)
+            }} />
+          </label>
+        )}
+      </div>
+    </main>
+  )
+}
+
