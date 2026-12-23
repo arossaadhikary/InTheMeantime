@@ -1,0 +1,77 @@
+.card { overflow: hidden; }
+.portrait { transition: filter .85s; }
+.reading .portrait { filter: blur(2cqw); }
+.welcome {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #38112138;
+  animation: dim .85s both;
+  perspective: 240cqw;
+}
+.envelope {
+  position: relative;
+  width: 90%;
+  padding: 3cqw 3cqw 17cqw;
+  box-sizing: border-box;
+  background: linear-gradient(140deg,#650d23,#b33950);
+  border-radius: 2cqw;
+  box-shadow: 0 4cqw 9cqw #32031255;
+  animation: rise .95s cubic-bezier(.22,.75,.24,1) both;
+}
+.envelope::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 24cqw;
+  background: linear-gradient(155deg,#b93957,#66061e 50%,#93243f 51%,#57091d);
+  clip-path: polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+.seal {
+  position: absolute;
+  bottom: 5cqw;
+  left: 50%;
+  transform: translateX(-50%) rotate(-12deg);
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fce3aa,#c98b46);
+  border: 1cqw double #8a562a;
+  color: #722033;
+  font: bold 9cqw/13cqw Georgia,serif;
+  width: 13cqw;
+  text-align: center;
+}
+.letter {
+  background: #fff6e6;
+  color: #512536;
+  outline: 1px dashed #bb8864;
+  outline-offset: -2cqw;
+  box-sizing: border-box;
+  height: 137cqw;
+  overflow: auto;
+  padding: 6cqw 7cqw 10cqw;
+  font: 4.25cqw/1.38 Georgia,serif;
+  transform-origin: left;
+  animation: turn .5s ease-out;
+}
+.letter h2 { font: italic 7.7cqw Georgia,serif; margin: 2cqw 0 5cqw; }
+.letter h3 { margin-bottom: 0; }
+.letter p { margin: 2cqw 0 4cqw; }
+.letter button {
+  display: block;
+  width: 100%;
+  min-height: 12cqw;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+.primary { background: #851738; color: white; border-radius: 1.5cqw; }
+.back { background: transparent; color: #851738; }
+@keyframes dim { from { background: transparent; } }
+@keyframes rise { from { transform: translateY(125%) rotate(-5deg); } }
+@keyframes turn { from { transform: perspective(180cqw) rotateY(-88deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .welcome, .envelope, .letter { animation: none; }
+  .portrait { transition: none; }
+}

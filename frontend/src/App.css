@@ -63,8 +63,7 @@
 }
 .picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .picker:focus-within { outline: 2px solid #84035e; }
-.replace { top: 91%; }
-.cover[aria-expanded=false] + .replace { display: none; }
+.replace { left: 50%; top: 96%; font-size: 3cqw; padding: 1cqw; }
 @media (prefers-reduced-motion: reduce) {
   .door { transition: none; }
 }
