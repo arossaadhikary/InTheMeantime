@@ -34,6 +34,14 @@ export default function App({ photoUrl }: { photoUrl?: string }) {
   const [preview, setPreview] = useState('')
   const photo = photoUrl || preview
   const [reading, setReading] = useState(false)
+  const [videoFailed, setVideoFailed] = useState(false)
+  const showIntro = import.meta.env.DEV && !photo && !videoFailed
+  const mediaStyle = {
+    ...styles.portrait,
+    filter: reading ? 'blur(2cqw)' : 'none',
+    transition: reducedMotion() ? 'none' : styles.portrait.transition,
+  }
+
   useEffect(() => {
     if (!open) return
     const delay = reducedMotion() ? 1500 : 2450
@@ -62,16 +70,21 @@ export default function App({ photoUrl }: { photoUrl?: string }) {
         <button disabled={reading} style={styles.cover} aria-expanded={open}
           aria-label={open ? 'Close scrapbook' : 'Open In the Meantime, Luci, January 2027 to August 2028'}
           onClick={() => setOpen(!open)}>
-          {photo && <img style={{
-            ...styles.portrait,
-            filter: reading ? 'blur(2cqw)' : 'none',
-            transition: reducedMotion() ? 'none' : styles.portrait.transition,
-          }} src={photo} alt="" />}
+          {showIntro && (
+            <video
+              style={mediaStyle}
+              src="/local-luci-intro.mov"
+              autoPlay muted loop playsInline
+              aria-hidden="true"
+              onError={() => setVideoFailed(true)}
+            />
+          )}
+          {photo && <img style={mediaStyle} src={photo} alt="" />}
           <span style={door('left')}><CoverArt /></span>
           <span style={door('right')}><CoverArt right /></span>
         </button>
         {reading && <Welcome onClose={close} />}
-        {!open && !photoUrl && (
+        {!open && !showIntro && !photoUrl && (
           <label style={{ ...styles.picker, ...(photo && styles.replace) }}
             onFocus={e => e.currentTarget.style.outline = '2px solid #84035e'}
             onBlur={e => e.currentTarget.style.outline = ''}>
